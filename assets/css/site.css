@@ -189,6 +189,13 @@ p { margin: 0; }
 .cs-body ul + p { margin-top: 22px; }
 .cs-body li strong { font-weight: 600; }
 .cs-shot { margin-top: clamp(28px, 4vw, 48px); border: 1px solid var(--rule); background: #fff; }
+.cs-art { margin: clamp(28px, 4vw, 48px) 0 0; }
+.cs-art img { width: 100%; height: auto; }
+.cs-video { margin-top: clamp(28px, 4vw, 48px); aspect-ratio: 16 / 9; background: var(--charcoal); }
+.cs-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.cs-trio { margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); }
+.cs-trio img { width: 100%; height: auto; }
+.cs-body a { color: var(--oxblood); }
 .cs-shot figcaption, .deck figcaption { font-size: 13px; color: var(--stone); padding: 10px 14px; border-top: 1px solid var(--rule); background: var(--paper); }
 figure { margin: 0; }
 
