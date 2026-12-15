@@ -126,7 +126,7 @@ p { margin: 0; }
 
 /* Book Reviews in Motion */
 .reels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
-.reel-img { aspect-ratio: 9 / 16; overflow: hidden; background: #2a2826; }
+.reel-img { aspect-ratio: 2 / 3; overflow: hidden; background: #2a2826; border-radius: 14px; }
 .reel-img img { width: 100%; height: 100%; object-fit: cover; }
 .reel h3 { font-family: var(--sans); font-weight: 500; font-size: 14px; line-height: 1.3; margin-top: 10px; }
 .reel p { font-size: 13px; color: var(--stone); }
