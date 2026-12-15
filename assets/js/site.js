@@ -55,3 +55,12 @@ document.querySelectorAll('[data-contact]').forEach(function (form) {
       .then(function () { button.disabled = false; });
   });
 });
+
+// Only one video plays at a time.
+document.querySelectorAll('video').forEach(function (video) {
+  video.addEventListener('play', function () {
+    document.querySelectorAll('video').forEach(function (other) {
+      if (other !== video) { other.pause(); }
+    });
+  });
+});
