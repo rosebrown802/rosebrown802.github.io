@@ -185,6 +185,8 @@ p { margin: 0; }
 .cs-body ul { margin: 0; padding: 0; list-style: none; }
 .cs-body li { padding: 14px 0; border-top: 1px solid var(--rule); }
 .cs-body li:last-child { border-bottom: 1px solid var(--rule); }
+.cs-body ul + p { margin-top: 22px; }
+.cs-body li strong { font-weight: 600; }
 .cs-shot { margin-top: clamp(28px, 4vw, 48px); border: 1px solid var(--rule); background: #fff; }
 .cs-shot figcaption, .deck figcaption { font-size: 13px; color: var(--stone); padding: 10px 14px; border-top: 1px solid var(--rule); background: var(--paper); }
 figure { margin: 0; }
