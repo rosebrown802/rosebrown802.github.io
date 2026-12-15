@@ -174,8 +174,26 @@
         <ul class="links">
           <li><a href="https://github.com/rosebrown802">GitHub <small>rosebrown802</small></a></li>
           <li><a href="https://www.linkedin.com/in/rosebwn/">LinkedIn <small>rosebwn</small></a></li>
-          <li><span>Contact <small>details to come</small></span></li>
         </ul>
+        <form class="contact-form" action="https://formspree.io/f/xjyrrqyy" method="POST" data-contact>
+          <h3>Get in touch</h3>
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" type="text" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" type="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" required></textarea>
+          </div>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="cf-trap">
+          <input type="hidden" name="_subject" value="Portfolio inquiry">
+          <button class="deck-btn" type="submit">Send message</button>
+          <p class="cf-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </div>
@@ -190,5 +208,6 @@
   </div>
 </footer>
 
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
