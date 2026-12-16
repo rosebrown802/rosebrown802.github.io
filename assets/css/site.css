@@ -127,6 +127,24 @@ p { margin: 0; }
 .ideas { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 .ideas .card-img { aspect-ratio: 808 / 632; }
 .ideas-list { display: grid; gap: 0; }
+.ideas-mosaic { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr) minmax(0, 1.05fr); grid-template-rows: repeat(2, clamp(170px, 19vw, 250px)) auto; gap: 6px; grid-template-areas: "big top ctop" "big bot cbot" "cbig cbig ."; }
+.tile { margin: 0; overflow: hidden; display: block; background: #ddd8cc; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(.2,.7,.2,1); }
+a.tile:hover img, a.tile:focus-visible img { transform: scale(1.035); }
+.tile-big { grid-area: big; border-radius: 18px 0 0 18px; }
+.tile-big img { object-position: 12% 50%; }
+.tile-top { grid-area: top; border-radius: 0 18px 0 0; }
+.tile-top img { object-position: 30% 60%; }
+.tile-bot { grid-area: bot; border-radius: 0 0 18px 0; }
+.tile-bot img { object-position: 50% 38%; }
+.cap { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-decoration: none; padding-left: clamp(20px, 3vw, 44px); }
+.cap h3 { font-size: clamp(21px, 2vw, 27px); line-height: 1.18; margin-top: 6px; }
+.cap p { color: #55534e; font-size: 15px; margin-top: 6px; }
+a.cap:hover h3, a.cap:focus-visible h3 { color: var(--oxblood); }
+.cap-top { grid-area: ctop; }
+.cap-bot { grid-area: cbot; border-top: 1px solid var(--rule); }
+.cap-big { grid-area: cbig; padding: 18px 0 0; }
+.cap-big h3 { font-size: clamp(24px, 2.6vw, 34px); }
 .idea { padding: 22px 0; border-top: 1px solid var(--rule); }
 .idea:last-child { border-bottom: 1px solid var(--rule); }
 .idea h3 { font-size: 24px; line-height: 1.2; margin-top: 6px; }
@@ -242,6 +260,10 @@ figure { margin: 0; }
   .grid-6 { max-width: none; }
   .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ideas, .about, .cs-hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .ideas-mosaic { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr); grid-template-rows: repeat(2, clamp(120px, 27vw, 240px)) auto auto auto; grid-template-areas: "big top" "big bot" "cbig cbig" "ctop ctop" "cbot cbot"; }
+  .cap { padding: 18px 0 0; }
+  .cap-top { border-top: 1px solid var(--rule); margin-top: 18px; }
+  .cap-bot { margin-top: 18px; }
   .cs-block { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
@@ -257,5 +279,5 @@ figure { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero::before, .hero::after, .hero-rule, .rise { animation: none; }
-  .card-img img { transition: none; }
+  .card-img img, .tile img { transition: none; }
 }
