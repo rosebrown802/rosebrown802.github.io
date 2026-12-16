@@ -64,3 +64,42 @@ document.querySelectorAll('video').forEach(function (video) {
     });
   });
 });
+
+// Book reviews: open a short review over the page, and give each one its own link.
+(function () {
+  var dialog = document.querySelector('.review-dialog');
+  if (!dialog || !dialog.showModal) { return; }
+  var media = dialog.querySelector('.review-media');
+  var caption = dialog.querySelector('.review-caption');
+  function open(button, fromLink) {
+    var title = button.querySelector('.reel-title').textContent;
+    var by = button.querySelector('.reel-by').textContent;
+    media.textContent = '';
+    var node;
+    if (button.dataset.kind === 'video') {
+      node = document.createElement('video');
+      node.controls = true; node.playsInline = true; node.autoplay = !fromLink;
+      node.poster = button.dataset.poster; node.src = button.dataset.src;
+      node.setAttribute('aria-label', 'Review in motion: ' + title + ' by ' + by);
+    } else {
+      node = document.createElement('img');
+      node.src = button.dataset.src; node.alt = 'Review image: ' + title + ' by ' + by;
+    }
+    media.appendChild(node);
+    caption.textContent = title + ', ' + by;
+    dialog.showModal();
+    history.replaceState(null, '', '#' + button.id);
+  }
+  function clear() {
+    media.textContent = '';
+    history.replaceState(null, '', '#reviews');
+  }
+  document.querySelectorAll('.reel[data-src]').forEach(function (button) {
+    button.addEventListener('click', function () { open(button, false); });
+  });
+  dialog.querySelector('.review-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (event) { if (event.target === dialog) { dialog.close(); } });
+  dialog.addEventListener('close', clear);
+  var linked = location.hash.indexOf('#review-') === 0 && document.getElementById(location.hash.slice(1));
+  if (linked) { linked.scrollIntoView({ block: 'center' }); open(linked, true); }
+})();

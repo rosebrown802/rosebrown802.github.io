@@ -174,15 +174,15 @@
   <div class="wrap">
     <div class="section-head">
       <h2>The Night Scribe: Book Reviews in Motion</h2>
-      <p class="section-note">Literary motion design and short-form storytelling.</p>
+      <p class="section-note">Literary motion design and short-form storytelling. Select a book to play its review.</p>
     </div>
     <div class="reels">
-      <div class="reel"><div class="reel-img"><img src="assets/reels/reel-gail-carriger.jpg" alt="Book cover: Soulless by Gail Carriger" width="400" height="600" loading="lazy"></div><h3>Soulless</h3><p>Gail Carriger</p></div>
-      <div class="reel"><div class="reel-img"><img src="assets/reels/reel-wolf-on-a-string.jpg" alt="Book cover: Wolf on a String by Benjamin Black" width="400" height="600" loading="lazy"></div><h3>Wolf on a String</h3><p>Benjamin Black</p></div>
-      <div class="reel"><div class="reel-img"><img src="assets/reels/reel-anne-rice.jpg" alt="Book cover: The Feast of All Saints by Anne Rice" width="400" height="600" loading="lazy"></div><h3>The Feast of All Saints</h3><p>Anne Rice</p></div>
-      <div class="reel"><div class="reel-img"><img src="assets/reels/reel-wolf-den.jpg" alt="Book cover: The Wolf Den by Elodie Harper" width="400" height="600" loading="lazy"></div><h3>The Wolf Den</h3><p>Elodie Harper</p></div>
-      <div class="reel"><div class="reel-img"><img src="assets/reels/reel-author-guy.jpg" alt="Book cover: A Dirty Job by Christopher Moore" width="400" height="600" loading="lazy"></div><h3>A Dirty Job</h3><p>Christopher Moore</p></div>
-      <div class="reel"><div class="reel-img"><img src="assets/reels/reel-for-the-wolf.jpg" alt="Book cover: For the Wolf by Hannah Whitten" width="400" height="600" loading="lazy"></div><h3>For the Wolf</h3><p>Hannah Whitten</p></div>
+      <button class="reel" type="button" id="review-soulless" data-kind="video" data-src="assets/soul/short-2.mp4" data-poster="assets/soul/short-2-poster.jpg"><span class="reel-img"><img src="assets/reels/reel-gail-carriger.jpg" alt="Book cover: Soulless by Gail Carriger" width="400" height="600" loading="lazy"></span><span class="reel-title">Soulless</span><span class="reel-by">Gail Carriger</span></button>
+      <button class="reel" type="button" id="review-wolf-on-a-string" data-kind="image" data-src="assets/wolf/review-2.jpg" data-poster=""><span class="reel-img"><img src="assets/reels/reel-wolf-on-a-string.jpg" alt="Book cover: Wolf on a String by Benjamin Black" width="400" height="600" loading="lazy"></span><span class="reel-title">Wolf on a String</span><span class="reel-by">Benjamin Black</span></button>
+      <button class="reel" type="button" id="review-feast-of-all-saints" data-kind="video" data-src="assets/soul/short-1.mp4" data-poster="assets/soul/short-1-poster.jpg"><span class="reel-img"><img src="assets/reels/reel-anne-rice.jpg" alt="Book cover: The Feast of All Saints by Anne Rice" width="400" height="600" loading="lazy"></span><span class="reel-title">The Feast of All Saints</span><span class="reel-by">Anne Rice</span></button>
+      <button class="reel" type="button" id="review-the-wolf-den" data-kind="image" data-src="assets/wolf/review-1.jpg" data-poster=""><span class="reel-img"><img src="assets/reels/reel-wolf-den.jpg" alt="Book cover: The Wolf Den by Elodie Harper" width="400" height="600" loading="lazy"></span><span class="reel-title">The Wolf Den</span><span class="reel-by">Elodie Harper</span></button>
+      <button class="reel" type="button" id="review-a-dirty-job" data-kind="video" data-src="assets/soul/short-3.mp4" data-poster="assets/soul/short-3-poster.jpg"><span class="reel-img"><img src="assets/reels/reel-author-guy.jpg" alt="Book cover: A Dirty Job by Christopher Moore" width="400" height="600" loading="lazy"></span><span class="reel-title">A Dirty Job</span><span class="reel-by">Christopher Moore</span></button>
+      <button class="reel" type="button" id="review-for-the-wolf" data-kind="image" data-src="assets/wolf/review-3.jpg" data-poster=""><span class="reel-img"><img src="assets/reels/reel-for-the-wolf.jpg" alt="Book cover: For the Wolf by Hannah Whitten" width="400" height="600" loading="lazy"></span><span class="reel-title">For the Wolf</span><span class="reel-by">Hannah Whitten</span></button>
     </div>
   </div>
 </section>
@@ -238,6 +238,11 @@
   </div>
 </footer>
 
+<dialog class="review-dialog" aria-label="Book review">
+  <button class="review-close" type="button" aria-label="Close review">Close</button>
+  <div class="review-media"></div>
+  <p class="review-caption"></p>
+</dialog>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
