@@ -78,7 +78,7 @@ document.querySelectorAll('video').forEach(function (video) {
     var node;
     if (button.dataset.kind === 'video') {
       node = document.createElement('video');
-      node.controls = true; node.playsInline = true; node.autoplay = !fromLink;
+      node.controls = true; node.playsInline = true; node.muted = false; node.volume = 1;
       node.poster = button.dataset.poster; node.src = button.dataset.src;
       node.setAttribute('aria-label', 'Review in motion: ' + title + ' by ' + by);
     } else {
@@ -88,6 +88,10 @@ document.querySelectorAll('video').forEach(function (video) {
     media.appendChild(node);
     caption.textContent = title + ', ' + by;
     dialog.showModal();
+    if (node.play && !fromLink) {
+      var started = node.play();
+      if (started && started.catch) { started.catch(function () {}); }
+    }
     history.replaceState(null, '', '#' + button.id);
   }
   function clear() {
