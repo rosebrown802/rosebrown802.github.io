@@ -95,6 +95,10 @@ p { margin: 0; }
 /* ---------- Sections ---------- */
 .section { padding: clamp(56px, 8vw, 104px) 0; }
 .section + .section { border-top: 1px solid var(--rule); }
+.section.band-stone { background: #dbd8d0; }
+.section.band-bronze { background: #e4d9c7; }
+.section[class*="band-"] .label { color: #4f4e4a; }
+.section[class*="band-"] .section-note, .section[class*="band-"] .cap p, .section[class*="band-"] .reel-by { color: #46443f; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 48px); }
 .section-head h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.01em; }
 .section-note { color: var(--stone); font-size: 15px; max-width: 46ch; }
