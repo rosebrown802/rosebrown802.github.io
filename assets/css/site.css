@@ -172,6 +172,7 @@ a.cap:hover h3, a.cap:focus-visible h3 { color: var(--oxblood); }
 .review-dialog { border: 0; padding: 0; background: transparent; color: var(--ivory); max-width: none; max-height: none; overflow: visible; }
 .review-dialog::backdrop { background: rgba(15, 15, 15, 0.86); }
 .review-media { height: min(78vh, 760px); aspect-ratio: 9 / 16; max-width: 92vw; background: #000; border-radius: 16px; overflow: hidden; }
+.review-media.wide { height: auto; width: min(92vw, 1040px); aspect-ratio: 16 / 9; max-height: 78vh; }
 .review-media video, .review-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .review-caption { margin: 12px 0 0; font-size: 14px; text-align: center; }
 .review-close { display: block; margin: 0 0 10px auto; background: none; border: 1px solid rgba(241, 237, 228, 0.5); color: var(--ivory); font: inherit; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 14px; cursor: pointer; }

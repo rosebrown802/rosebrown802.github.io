@@ -75,6 +75,7 @@ document.querySelectorAll('video').forEach(function (video) {
     var title = button.querySelector('.reel-title').textContent;
     var by = button.querySelector('.reel-by').textContent;
     media.textContent = '';
+    media.classList.toggle('wide', button.dataset.shape === 'wide');
     var node;
     if (button.dataset.kind === 'video') {
       node = document.createElement('video');
