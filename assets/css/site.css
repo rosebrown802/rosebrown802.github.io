@@ -337,3 +337,7 @@ figure { margin: 0; }
 .art-body > .art-h:first-child { margin-top: 0; }
 .art-pair-top { margin-top: clamp(28px, 4vw, 44px); }
 .art-lead { margin-top: clamp(22px, 3vw, 32px); max-width: 52ch; }
+.deck-photo { margin: clamp(32px, 4.4vw, 48px) 0; }
+.deck-photo > h2 { margin-bottom: 12px; }
+.deck-photo .deck-track img { aspect-ratio: 3 / 2; object-fit: cover; }
+.deck-photo figcaption { background: none; border-top: 0; padding: 10px 0 0; font-size: 14px; min-height: 3.2em; }

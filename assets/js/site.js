@@ -5,6 +5,7 @@ document.querySelectorAll('[data-deck]').forEach(function (deck) {
   var prev = deck.querySelector('[data-prev]');
   var next = deck.querySelector('[data-next]');
   var count = deck.querySelector('[data-count]');
+  var captionOut = deck.querySelector('[data-caption-out]');
 
   function index() {
     return Math.round(track.scrollLeft / track.clientWidth);
@@ -16,6 +17,7 @@ document.querySelectorAll('[data-deck]').forEach(function (deck) {
   function update() {
     var i = index();
     count.textContent = (i + 1) + ' / ' + slides.length;
+    if (captionOut && slides[i] && slides[i].dataset.caption) { captionOut.innerHTML = ''; captionOut.textContent = slides[i].dataset.caption; }
     prev.disabled = i === 0;
     next.disabled = i === slides.length - 1;
   }
